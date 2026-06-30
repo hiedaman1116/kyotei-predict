@@ -1,0 +1,26 @@
+name: fetch-programs
+
+on:
+  schedule:
+    # 毎日 6:00 JST (21:00 UTC 前日) に当日の出走表を取得
+    - cron: "0 21 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kyotei-predict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: kyotei-predict/package-lock.json
+      - run: npm ci
+      - run: npx tsx scripts/fetch-programs.ts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

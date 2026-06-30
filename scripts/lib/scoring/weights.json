@@ -1,0 +1,20 @@
+{
+  "courseAdvantageByCourse": [1.0, 0.6, 0.4, 0.3, 0.15, 0.1],
+  "weights": {
+    "course": 0.30,
+    "nationalWinRate": 0.20,
+    "localWinRate": 0.10,
+    "motorTop2": 0.15,
+    "boatTop2": 0.05,
+    "exhibitionRank": 0.10,
+    "startTiming": 0.07
+  },
+  "penalties": {
+    "flying": 0.15,
+    "late": 0.10
+  },
+  "startTimingRange": {
+    "best": 0.10,
+    "worst": 0.30
+  }
+}

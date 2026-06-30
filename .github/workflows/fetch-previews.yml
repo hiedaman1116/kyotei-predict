@@ -1,0 +1,26 @@
+name: fetch-previews
+
+on:
+  schedule:
+    # 8:00-21:30 JST の間30分おき (23,0-12 UTC)
+    - cron: "0,30 23,0-12 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kyotei-predict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: kyotei-predict/package-lock.json
+      - run: npm ci
+      - run: npx tsx scripts/fetch-previews.ts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
